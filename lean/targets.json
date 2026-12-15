@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032740-2819-SumOfSquaredTotientsDivisibleBySumOfArguments",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fc55b644839739af5d12a6927ee149125f7929e4f38f0c28028896104f1b2caa",
+      "source": {
+        "revision": "6546844026c16b12aed8e2481b81e97a0b0c00ae",
+        "path": "README.md",
+        "sha256": "665a86a1c09f0f218371ecbbf22a589b50212c4b91f36d2dbb9462b34546390a",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 4, Conjecture 4.9, dated 29 September 2014, page 17 of arXiv version 9",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture and supplied a witness for the exceptional input in Remark 4.9 on page 17."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $m$, there exists a positive integer $n$ such that $m+n$ divides $\\varphi(m)^2+\\varphi(n)^2$. For $m\\ne 33$, the same $n$ must also satisfy $n\\le m^2$.",
+          "title": "Sun’s Conjecture 4.9 on Divisibility of a Sum of Squared Totients",
+          "value": "The target records a divisibility condition on Euler’s totient function with a quadratic bound on the witness and one explicitly exempt input."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，都存在正整数 $n$，使得 $m+n$ 整除 $\\varphi(m)^2+\\varphi(n)^2$。当 $m\\ne 33$ 时，同一个 $n$ 还须满足 $n\\le m^2$。",
+          "title": "孙智伟关于欧拉函数平方和整除性的猜想 4.9",
+          "value": "该命题把欧拉函数平方和的整除条件、见证的二次上界及其唯一指定的例外写入同一个可验证目标。"
+        }
+      }
+    }
+  }
 }
