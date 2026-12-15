@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $m$",
+      "id": "positive-input",
+      "lean_fragment": "∀ m : ℕ, 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a positive integer $n$",
+      "id": "positive-witness",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\varphi$ is Euler’s totient function",
+      "id": "totient-definition",
+      "lean_fragment": "Nat.totient m ^ 2 + Nat.totient n ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\varphi(m)^2+\\varphi(n)^2$",
+      "id": "sum-of-squares",
+      "lean_fragment": "Nat.totient m ^ 2 + Nat.totient n ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m+n$ divides $\\varphi(m)^2+\\varphi(n)^2$",
+      "id": "divisibility",
+      "lean_fragment": "((m + n) ∣ (Nat.totient m ^ 2 + Nat.totient n ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the same $n$ must also satisfy $n\\le m^2$",
+      "id": "quadratic-bound",
+      "lean_fragment": "n ≤ m ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ne 33$, the same $n$ must also satisfy $n\\le m^2$.",
+      "id": "exception-33",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧\n      ((m + n) ∣ (Nat.totient m ^ 2 + Nat.totient n ^ 2)) ∧\n      (m ≠ 33 → n ≤ m ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6546844026c16b12aed8e2481b81e97a0b0c00ae",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition keeps both requirements under a single witness for each input. The conditional bound preserves the existence and divisibility requirements at 33.",
+      "credit": "Zhi-Wei Sun posed Conjecture 4.9 on 29 September 2014. In Remark 4.9 he gives the witness 1523 for input 33 and refers readers to OEIS A248035 for related data.",
+      "motivation": "Sun asks whether each positive integer can be paired with a positive integer whose sum with it divides the sum of their squared totients. He also asks for a quadratic bound on that same witness at every input except 33.",
+      "statement": "For every positive integer $m$, there exists a positive integer $n$ such that $m+n$ divides $\\varphi(m)^2+\\varphi(n)^2$. For $m\\ne 33$, the same $n$ must also satisfy $n\\le m^2$.",
+      "title": "Sun’s Conjecture 4.9 on Divisibility of a Sum of Squared Totients"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个输入取一个见证，同时要求见证为正、满足整除式，并在输入不等于 33 时满足上界。输入为 33 时仍要求存在正整除见证。",
+      "credit": "孙智伟于 2014 年 9 月 29 日提出猜想 4.9，并在注 4.9 中给出输入 33 时的见证 1523，另引用 OEIS A248035 作为相关数据。",
+      "motivation": "孙智伟问，每个正整数能否找到一个正整数，使两数之和整除两数的欧拉函数值各自平方后的和。除输入为 33 的情形外，他还对同一个见证给出二次上界。",
+      "statement": "对每个正整数 $m$，都存在正整数 $n$，使得 $m+n$ 整除 $\\varphi(m)^2+\\varphi(n)^2$。当 $m\\ne 33$ 时，同一个 $n$ 还须满足 $n\\le m^2$。",
+      "title": "孙智伟关于欧拉函数平方和整除性的猜想 4.9"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032740-2819-SumOfSquaredTotientsDivisibleBySumOfArguments",
+  "review_scope": {
+    "boundary_cases": "m=0 不满足输入前提，n=0 不满足见证条件。当 m=1 时上界迫使 n=1，而 m=33 时仍须有正整除见证，见证可以超过 33²=1089。",
+    "correspondence": {
+      "conclusion": "对每个正整数 m，存在一个正整数 n 使 m+n 整除 φ(m)²+φ(n)²。如果 m≠33，该 n 还须满足 n≤m²。",
+      "correspondence": "冻结 README 第 5 行及两种保存的译文明确要求同一个 n。Target 第 4 行限制 m 的范围，第 5–7 行把 n 的正性、整除和条件上界都置于同一个存在量词内。第 13 行说明 φ 的名称与 m、n 的取值范围。",
+      "definitions": "论文第 3 页将 φ 指定为欧拉函数。对正整数 k，φ(k) 等于 1 至 k 中与 k 互素的整数个数。Lean 使用 Nat.totient。整除表示平方和是 m+n 的整数倍，在这两个数均为正时等价于平方和对 m+n 取余为零。https://arxiv.org/pdf/1309.1679v9#page=3",
+      "hypotheses": "输入 m 可为任意正整数，见证 n 也须为正整数。条件 m≠33 只控制同一个见证的二次上界。",
+      "reviewer": "site-review-NcDFtDIwkjM6hh4ZcBRB56mkQs06sDE6p71ypuNBRH4",
+      "scope": "登记覆盖猜想 4.9 的完整命题。原文没有独立子问，Moreover 句约束前文的整除见证。注 4.9 给出 m=33 的实例并指向 OEIS A248035。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "source_statement": "孙智伟《Some New Problems in Additive Combinatorics》第 4 节，arXiv:1309.1679v9 的 PDF 页码和该版印刷页码均为 17。猜想 4.9 标注日期为 2014-09-29。原文为“Let $m$ be any positive integer. Then $m+n$ divides $\\varphi(m)^2+\\varphi(n)^2$ for some $n\\in\\mathbb Z^+$. Moreover, we may require $n\\le m^2$ except for $m=33$.” https://arxiv.org/pdf/1309.1679v9#page=17"
+    },
+    "dependencies": "冻结目标导入 Mathlib，使用 Nat.totient、自然数上的加法、幂、整除、序和相等关系，以及将 n 的三项要求置于同一存在量词下的命题联结词。目标本身为闭合命题。",
+    "domains": "m 和 n 的取值均为全体正整数，在 Lean 中用 ℕ 配合各自的严格正性条件表示。欧拉函数值、两个平方、两个加法、整除以及见证上界都在 ℕ 中解释。",
+    "nonvacuity": "m=n=1 时 φ(1)=1，故有 2∣2 且 n=m²。注 4.9 的 m=33、n=1523 则给出 1556∣2316884，商为 1489。https://arxiv.org/pdf/1309.1679v9#page=17",
+    "preparer": "site-publication-6546844026c16b12aed8e2481b81e97a0b0c00ae",
+    "reviewer": "site-review-NcDFtDIwkjM6hh4ZcBRB56mkQs06sDE6p71ypuNBRH4",
+    "source_sha256": "665a86a1c09f0f218371ecbbf22a589b50212c4b91f36d2dbb9462b34546390a",
+    "target_digest": "fc55b644839739af5d12a6927ee149125f7929e4f38f0c28028896104f1b2caa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Section 4, Conjecture 4.9, dated 29 September 2014, page 17 of arXiv version 9",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the conjecture and supplied a witness for the exceptional input in Remark 4.9 on page 17.",
+    "revision": "6546844026c16b12aed8e2481b81e97a0b0c00ae",
+    "sha256": "665a86a1c09f0f218371ecbbf22a589b50212c4b91f36d2dbb9462b34546390a"
+  },
+  "source_digest": "665a86a1c09f0f218371ecbbf22a589b50212c4b91f36d2dbb9462b34546390a",
+  "sources": {
+    "README.md": {
+      "sha256": "665a86a1c09f0f218371ecbbf22a589b50212c4b91f36d2dbb9462b34546390a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    ∃ n : ℕ, 0 < n ∧\n      ((m + n) ∣ (Nat.totient m ^ 2 + Nat.totient n ^ 2)) ∧\n      (m ≠ 33 → n ≤ m ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "fc55b644839739af5d12a6927ee149125f7929e4f38f0c28028896104f1b2caa"
+  },
+  "target_id": "proposition"
+}
