@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "fc55b644839739af5d12a6927ee149125f7929e4f38f0c28028896104f1b2caa",
-      "source": {
-        "revision": "6546844026c16b12aed8e2481b81e97a0b0c00ae",
-        "path": "README.md",
-        "sha256": "665a86a1c09f0f218371ecbbf22a589b50212c4b91f36d2dbb9462b34546390a",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Section 4, Conjecture 4.9, dated 29 September 2014, page 17 of arXiv version 9",
-        "prior_credit": "Zhi-Wei Sun posed the conjecture and supplied a witness for the exceptional input in Remark 4.9 on page 17."
-      },
       "reading": {
         "en": {
           "statement": "For every positive integer $m$, there exists a positive integer $n$ such that $m+n$ divides $\\varphi(m)^2+\\varphi(n)^2$. For $m\\ne 33$, the same $n$ must also satisfy $n\\le m^2$.",
@@ -35,7 +23,43 @@
           "title": "孙智伟关于欧拉函数平方和整除性的猜想 4.9",
           "value": "该命题把欧拉函数平方和的整除条件、见证的二次上界及其唯一指定的例外写入同一个可验证目标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=0 不满足输入前提，n=0 不满足见证条件。当 m=1 时上界迫使 n=1，而 m=33 时仍须有正整除见证，见证可以超过 33²=1089。",
+        "correspondence": {
+          "conclusion": "对每个正整数 m，存在一个正整数 n 使 m+n 整除 φ(m)²+φ(n)²。如果 m≠33，该 n 还须满足 n≤m²。",
+          "correspondence": "冻结 README 第 5 行及两种保存的译文明确要求同一个 n。Target 第 4 行限制 m 的范围，第 5–7 行把 n 的正性、整除和条件上界都置于同一个存在量词内。第 13 行说明 φ 的名称与 m、n 的取值范围。",
+          "definitions": "论文第 3 页将 φ 指定为欧拉函数。对正整数 k，φ(k) 等于 1 至 k 中与 k 互素的整数个数。Lean 使用 Nat.totient。整除表示平方和是 m+n 的整数倍，在这两个数均为正时等价于平方和对 m+n 取余为零。https://arxiv.org/pdf/1309.1679v9#page=3",
+          "hypotheses": "输入 m 可为任意正整数，见证 n 也须为正整数。条件 m≠33 只控制同一个见证的二次上界。",
+          "reviewer": "site-review-NcDFtDIwkjM6hh4ZcBRB56mkQs06sDE6p71ypuNBRH4",
+          "scope": "登记覆盖猜想 4.9 的完整命题。原文没有独立子问，Moreover 句约束前文的整除见证。注 4.9 给出 m=33 的实例并指向 OEIS A248035。https://arxiv.org/pdf/1309.1679v9#page=17",
+          "source_statement": "孙智伟《Some New Problems in Additive Combinatorics》第 4 节，arXiv:1309.1679v9 的 PDF 页码和该版印刷页码均为 17。猜想 4.9 标注日期为 2014-09-29。原文为“Let $m$ be any positive integer. Then $m+n$ divides $\\varphi(m)^2+\\varphi(n)^2$ for some $n\\in\\mathbb Z^+$. Moreover, we may require $n\\le m^2$ except for $m=33$.” https://arxiv.org/pdf/1309.1679v9#page=17"
+        },
+        "dependencies": "冻结目标导入 Mathlib，使用 Nat.totient、自然数上的加法、幂、整除、序和相等关系，以及将 n 的三项要求置于同一存在量词下的命题联结词。目标本身为闭合命题。",
+        "domains": "m 和 n 的取值均为全体正整数，在 Lean 中用 ℕ 配合各自的严格正性条件表示。欧拉函数值、两个平方、两个加法、整除以及见证上界都在 ℕ 中解释。",
+        "evidence": {
+          "audit_sha256": "1a5f03f16ca9d07f2562e1bc61c9863a5f63cb605047f45007fd120be6156d6e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bb441e827f138039da0e3ee28ba955137b07622a9807f91d45778ceda04c5e39"
+        },
+        "nonvacuity": "m=n=1 时 φ(1)=1，故有 2∣2 且 n=m²。注 4.9 的 m=33、n=1523 则给出 1556∣2316884，商为 1489。https://arxiv.org/pdf/1309.1679v9#page=17",
+        "preparer": "site-publication-6546844026c16b12aed8e2481b81e97a0b0c00ae",
+        "reviewer": "site-review-NcDFtDIwkjM6hh4ZcBRB56mkQs06sDE6p71ypuNBRH4",
+        "source_sha256": "665a86a1c09f0f218371ecbbf22a589b50212c4b91f36d2dbb9462b34546390a",
+        "target_digest": "fc55b644839739af5d12a6927ee149125f7929e4f38f0c28028896104f1b2caa"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 4, Conjecture 4.9, dated 29 September 2014, page 17 of arXiv version 9",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture and supplied a witness for the exceptional input in Remark 4.9 on page 17.",
+        "revision": "6546844026c16b12aed8e2481b81e97a0b0c00ae",
+        "sha256": "665a86a1c09f0f218371ecbbf22a589b50212c4b91f36d2dbb9462b34546390a"
+      },
+      "state": "ready",
+      "target_digest": "fc55b644839739af5d12a6927ee149125f7929e4f38f0c28028896104f1b2caa"
     }
   }
 }

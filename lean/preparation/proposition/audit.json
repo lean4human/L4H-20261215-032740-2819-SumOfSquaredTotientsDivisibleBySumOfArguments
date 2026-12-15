@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=0 时蕴涵的前件为假。m=1 是最小输入，m=33 则仍触发存在性义务。",
+      "clause": "positive-input",
+      "conclusion": "每个正整数 m 均须具有一个符合其分支要求的见证 n，且 m 没有统一上界。",
+      "definitions": "自然数中的严格正性 0<m 等价于整数中的 m≥1。",
+      "dependencies": "该量词依赖自然数类型、严格序和蕴涵，且 m 在整个存在断言中仍受同一个全称量词绑定。",
+      "hypotheses": "原文只要求参数 m 为正。m≠33 位于存在量词内部的上界条件中，所以 m=33 仍是允许的输入。",
+      "nonvacuity": "m=1 满足输入前提，取 n=1 时有 2∣2 和 1≤1²。",
+      "quantifiers": "外层对所有 m∈ℕ 全称量化，只有满足 0<m 的 m 才必须提供见证，因而有效全称范围是全体正整数。",
+      "scope_and_credit": "README 第 5 行首句与 Target 第 4 行对应。全体正整数的输入范围来自孙智伟的猜想首句。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 被正性条件排除，n=1 是允许的最小候选。猜想没有要求见证唯一。",
+      "clause": "positive-witness",
+      "conclusion": "每个 m 需要实际的正整除见证。对 m≠33，所选的正见证还须满足上界。",
+      "definitions": "∃ n : ℕ, 0 < n 对应原文 some n∈ℤ⁺，其中正性作为见证必须满足的合取项。",
+      "dependencies": "自然数存在量词和合取的结构使 n 的三项要求共用同一个绑定变量。",
+      "hypotheses": "选取 n 时已经确定 m>0。所有输入分支均要求 n>0，m=33 时也适用。",
+      "nonvacuity": "m=1 时可取 n=1，m=2 时可取 n=3，因为 φ(2)²+φ(3)²=1+4=5=2+3 且 3≤4。",
+      "quantifiers": "每个给定的正整数 m 都在其作用域内选择一个 n。这个 n 同时出现在正性、整除和适用的上界中，并可随 m 变化。",
+      "scope_and_credit": "README 第 5 行的正整数见证与 Target 第 5 行对应。原文给的是存在性，注 4.9 的特例由孙智伟给出。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "φ(1)=1，因为 gcd(1,1)=1。虽然 Nat.totient 接受零，原题要求的函数值均在正参数处求出。",
+      "clause": "totient-definition",
+      "conclusion": "平方前的两个自然数分别为 φ(m) 与 φ(n)，取值参数保持为两个原始正整数。",
+      "definitions": "对 k≥1，欧拉函数计数 1≤a≤k 且 gcd(a,k)=1 的整数。也可计数 0≤a<k 的互素数。k>1 时换掉的两个端点均与 k 不互素，k=1 时两个端点选择各计一个。",
+      "dependencies": "使用 Mathlib 的 Nat.totient 及其以自然数互素性描述的计数意义。冻结目标通过 import Mathlib 引入该定义。",
+      "hypotheses": "m>0 和 n>0 使两次函数应用都落在论文使用欧拉函数的正整数范围内。",
+      "nonvacuity": "φ(33)=33−11−3+1=20，由 3 与 11 的倍数作容斥得到。1523 没有不超过其平方根的素因子，故 φ(1523)=1522。",
+      "quantifiers": "对于已绑定的 m 和 n，各在其自身取值上求欧拉函数，命题使用 Mathlib 中确定的 Nat.totient。",
+      "scope_and_credit": "README 第 13 行与 Target 第 6 行的两次 Nat.totient 应用对应。孙智伟在固定论文第 3 页指明 φ 的含义，第 17 页将该函数用于猜想。https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=n=1 时被除数为 1²+1²=2。m=33 时 φ(33)²=400，而 φ(33²)=660，因为 33²=3²×11²，故平方作用的位置有实际影响。",
+      "clause": "sum-of-squares",
+      "conclusion": "被除数为 φ(m)²+φ(n)²，在自然数中计算并且至少为 2。",
+      "definitions": "Lean 的函数应用优先于取幂，取幂优先于加法。因此两个应用 Nat.totient m、Nat.totient n 各自取二次幂后相加。",
+      "dependencies": "表达式依赖 Nat.totient 的自然数返回值、自然数幂和加法。幂的指数固定为 2。",
+      "hypotheses": "m 和 n 为正使 φ(m)、φ(n) 都至少为 1，因为 1 与每个正整数互素。",
+      "nonvacuity": "在注 4.9 的实例，两个平方为 400 和 2316484，直接相加得到 2316884。",
+      "quantifiers": "对于给定 m 和候选 n，内层同一个整除谓词使用这两个参数各自的欧拉函数值。",
+      "scope_and_credit": "README 第 5 行的平方和对应 Target 第 6 行的被除数。公式见猜想 4.9，代入值见同页注 4.9。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小可能除数为 2，在 m=n=1 时达到。m=1、n=2 虽满足正性，但其除数为 3、平方和为 2，故该候选不满足整除。",
+      "clause": "divisibility",
+      "conclusion": "除数为 m+n，被除数为两个欧拉函数值的平方和。括号保留了这两个运算整体的顺序。",
+      "definitions": "自然数关系 a∣b 表示 b=a×q 对某个自然数 q 成立。取 a=m+n、b=φ(m)²+φ(n)² 后，b 对 a 取余为零给出同一条件。",
+      "dependencies": "使用自然数加法、幂与整除关系，并用加法产生除数。取余仅用于核对整除语义和实例。",
+      "hypotheses": "m,n>0 保证 a≥2、b≥2，因此在纸面的整数倍关系中，任何可行的商也必为正，可直接作为自然数的商。",
+      "nonvacuity": "注 4.9 的 m=33、n=1523 给出 2316884=1556×1489，故 1556 整除 2316884。被除数严格更大，交换两边会使这一实例失败。",
+      "quantifiers": "每个输入 m 的同一个正整数见证 n 必须满足整除合取项，这项要求也处于 m=33 的分支中。",
+      "scope_and_credit": "README 第 5 行与 Target 第 6 行对应。整除方向来自猜想正文，孙智伟在注 4.9 用以 33+1523 为模的同余式展示同一方向。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 时区间只含 n=1，并且这个端点见证满足整除。因此原文允许等号对正确表述有实质作用。",
+      "clause": "quadratic-bound",
+      "conclusion": "对每个正整数 m≠33，至少有一个满足整除的正整数 n 落在区间 1≤n≤m²。",
+      "definitions": "n≤m² 使用非严格自然数序，右侧 m² 是 m 的平方。与 0<n 合用后，候选区间为从 1 到 m²，包含两个端点。",
+      "dependencies": "使用自然数幂、≤ 与见证正性。上界和整除在同一存在量词内合取。",
+      "hypotheses": "m>0 保证 m²≥1，m≠33 使该区间约束在相应分支内生效。",
+      "nonvacuity": "对每个 m>0，1≤m² 保证上界区间有候选。m=2 时 n=3 同时满足整除和上界。",
+      "quantifiers": "上界附着于已经在存在量词内选定的 n。对于每个 m≠33，该 n 必须同时通过整除和上界检验。",
+      "scope_and_credit": "README 第 5 行的 same n 与 Target 第 5–7 行的共同作用域对应。二次上界来自孙智伟的 Moreover 句。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "33²=1089，而 1523>1089。上界豁免在命题逻辑上也允许不超过 1089 的候选接受整除检验，且没有将 n 指定为 1523。",
+      "clause": "exception-33",
+      "conclusion": "m=33 时至少存在一个正整除见证，允许 n 的大小自由取值。m≠33 时同一个整除见证必须满足上界。",
+      "definitions": "m≠33 → n≤m² 是上界的开关条件。m=33 时前件为假，该合取项成立，见证的正性与整除合取项仍有效。",
+      "dependencies": "使用自然数的相等关系和蕴涵。括号把 m≠33 的前件限于 n≤m²，存在量词及整除谓词均在该蕴涵之外。",
+      "hypotheses": "例外只由输入是否等于 33 决定。即使上界豁免，n 仍须是正整数。",
+      "nonvacuity": "孙智伟给出的 1523 是正整数，且 1556×1489=2316884。独立计数逐项取余确认 1≤n≤1523 中恰有这一项通过。",
+      "quantifiers": "外层全称量词包括 m=33。内层在该输入仍取一个正整数 n，并要求它满足同一整除式。",
+      "scope_and_credit": "README 第 5 行的例外句对应 Target 第 5–7 行的存在式。例外归于猜想 4.9 正文，1523 及 A248035 的线索来自孙智伟的注 4.9。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bb441e827f138039da0e3ee28ba955137b07622a9807f91d45778ceda04c5e39",
+  "repository": "lean4human/L4H-20261215-032740-2819-SumOfSquaredTotientsDivisibleBySumOfArguments",
+  "reviewer_operation": "site-review-NcDFtDIwkjM6hh4ZcBRB56mkQs06sDE6p71ypuNBRH4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接从固定 paper.pdf 提取第 1、3、17、18 页，并与固定 paper.txt 对读。首页给出作者 Zhi-Wei Sun、刊载信息 36 (2019), no. 2, 134–155 和 arXiv 第 9 版日期 2020-03-02。采用首页题名 Some New Problems in Additive Combinatorics。实现回执中的 On permutations of subsets of the integers 是检索别名。PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与 identity.json 及实现回执一致。固定文本的 SHA-256 为 9d21f9eb5a67841b9d157ef5b3dcaea87b34fac9e3a4125d3eb94cefe20a3d9a。还原数学上标和断行后，固定文本第 706–707 行与实现回执、sun-4.9/source-item.json 及 questions.ndjson 第 23 行的引文一致。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=17\n\n第 17 页的 4.9 从任意正整数 m 出发，到“except for m = 33”结束。三句组成一条猜想，原文没有编号的独立子问。最后一句的 n 回指上一句的正整数整除见证，两项必须由同一个 n 实现。若另取一个只满足上界的 n，任何正整数 m 都可以用 1 满足这个单独的上界，因而会丢失原文的加强条件。紧邻的 4.8 与 4.10 各自另有 (i) 和 (ii)，且使用的是含约数和函数 σ 的公式。第 17 页第 709–710 行的注 4.9 给出实例，第 18 页参考文献 [10] 列出 A248035。固定原文目录中标为 proved 的 identity 和 dossier 对应同篇第 12 页的猜想 3.9。https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=16 https://arxiv.org/pdf/1309.1679v9#page=17 https://arxiv.org/pdf/1309.1679v9#page=18\n\n指定目录 sun-4.9-publication-request.json 内的 request.json 的 SHA-256 为 8447d383985038dc7e55dd11af79a23d593e03ea9f65dac5fbda3cddd957612e，与该目录的 request.sha256 一致。它与实现回执所指草稿的 JSON 仅在 agentDisclosure 字段有差异。已保存的 HTTP 200 发布回执与 admin-current.json 的 content 全部相同，登记快照 registered-context.json 的 body 与 admin-current.json 完全相同。实际登记的英文题名、题面、来源、假设逐字对应冻结 README 第 1、5、9、13 行。登记中英题面都明确 m 和 n 为正、先全称再存在、除数为两数之和、被除数为两个欧拉函数值的平方和，并让同一个 n 在 m≠33 时满足 n≤m²。两种假设都把 φ 指为欧拉函数，与论文第 3 页固定文本第 103 行一致。保存的中文题名、书目和定位也给出同一作者、题号、日期、版本和页码。https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=17\n\n登记中的 leanStatement 解码为 UTF-8 后与 200 字节的冻结 Target.lean 逐字节相同，含末尾换行。重算 SHA-256 得到 fc55b644839739af5d12a6927ee149125f7929e4f38f0c28028896104f1b2caa。永久题号为 L4H-20261215-032740-2819-SumOfSquaredTotientsDivisibleBySumOfArguments，内部记录号为 6b20b3ac6b60a4682e2f2819，登记和发布修订号均为 1。coordinates.json 和 review-context.json 全部一致，review-entry.original.json 中的对应字段也相同。冻结来源修订为 6546844026c16b12aed8e2481b81e97a0b0c00ae，来源审核状态为 awaiting_review。审核采用固定材料的静态对照。\n\n把正整数 m、n 视为自然数即可互相转换两种表述。对每个 m>0 取 n>0 后，Nat.totient m ^ 2 和 Nat.totient n ^ 2 分别按函数应用再取平方解释，两个平方用自然数加法相加。因 m+n≥2、平方和≥2，原文若写成整数倍关系，其商必为正整数，故等价于 Lean 的自然数整除。m≠33 时存在量词内的蕴涵要求 n≤m²，m=33 时该蕴涵成立而前面的正性和整除仍须满足。这样，原文的任一合格见证能满足 Lean 的三项要求，Lean 的任一见证也满足原文相应分支的所有条件。https://arxiv.org/pdf/1309.1679v9#page=17\n\n实际保存的三条引文逐条与指定发布请求一致。主引文 role 为 original-conjecture，proposers 为 Zhi-Wei Sun，year 为 2014，sourceYear 为 2020，刊载年份 2019 单列在书目中。主引文和注 4.9 引文的中英定位都指向第 17 页，第三条的中英定位把 A248035 指为注 4.9 及第 18 页文献 [10] 引用的数据。第二、三条均按背景引用保存，priorCredit 把提出猜想和给出 m=33 的见证归于孙智伟。直接按 gcd 计数得 φ(33)=20 和 φ(1523)=1522，平方和为 2316884=1556×1489，且 1523>1089。另对 1≤n≤1523 按 gcd 计数后逐项取余，该范围唯一命中 n=1523。原题在例外输入只要求存在见证，最小性是此次有限计算的旁证。固定来源给出这一实例和数据入口，故登记采用 open-question，分类 number-theory、research-paper、conjecture 分别对应公式内容、研究论文出处和原文的 Conjecture 标签。https://arxiv.org/pdf/1309.1679v9#page=17 https://arxiv.org/pdf/1309.1679v9#page=18",
+  "source_digest": "665a86a1c09f0f218371ecbbf22a589b50212c4b91f36d2dbb9462b34546390a",
+  "target_id": "proposition"
+}
